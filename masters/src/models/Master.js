@@ -8,12 +8,6 @@ const masterSchema = new mongoose.Schema({
         min: 0,
         required: true
     },
-    rating: {
-        type: Number,
-        min: 0,
-        max: 5,
-        default: 0
-    },
     images: [String],
     description: String,
     categoryId: {

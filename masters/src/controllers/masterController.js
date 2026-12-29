@@ -62,7 +62,7 @@ export default new class MasterController {
 
     async updateMaster(req, res) {
         const {id} = req.params
-        const {name, city, priceFrom, description, categoryId, rating} = req.body || {}
+        const {name, city, priceFrom, description, categoryId} = req.body || {}
         const master = await Master.findById(id)
 
         if (!master) {
@@ -80,11 +80,7 @@ export default new class MasterController {
             description,
             categoryId
         }
-
-        if (req.user.role === "admin") {
-            data.rating = rating
-        }
-
+        
         const uploadedImages = req.files?.images || req.files?.["images[]"]
         if (uploadedImages) {
             const files = Array.isArray(uploadedImages) ? uploadedImages : [uploadedImages]
